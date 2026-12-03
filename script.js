@@ -1,12 +1,27 @@
-﻿function mostrarSurpresa() {
-
-    document.getElementById("surpresa").scrollIntoView({
-        behavior: "smooth"
-    });
-
+function mostrarSurpresa() {
+    document.querySelector(".inicio").hidden = true;
+    document.getElementById("carta-animada").hidden = true;
+    document.getElementById("surpresa").hidden = false;
+    limparCoracoes();
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 
+function mostrarInicio() {
+    document.getElementById("surpresa").hidden = true;
+    document.getElementById("carta-animada").hidden = true;
+    document.querySelector(".inicio").hidden = false;
+    limparCoracoes();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function mostrarCartaAnimada() {
+    document.querySelector(".inicio").hidden = true;
+    document.getElementById("surpresa").hidden = true;
+    document.getElementById("carta-animada").hidden = false;
+    limparCoracoes();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
 // Data do início do namoro
 const inicio = new Date(2025, 11, 17, 19, 0, 0);
 
@@ -71,7 +86,7 @@ faixasPlaylist.forEach((faixa) => {
             (playlistAudio.src && new URL(playlistAudio.src, document.baseURI).href === urlFaixa.href);
         if (mesmaFaixa && !playlistAudio.paused) {
             playlistAudio.pause();
-            playlistStatus.textContent = `Pausado: ${faixa.dataset.title}`;
+            playlistStatus.textContent = `Pausado: ${faixa.dataset.title}.`;
             return;
         }
 
@@ -83,7 +98,7 @@ faixasPlaylist.forEach((faixa) => {
         });
         try {
             await playlistAudio.play();
-            playlistStatus.textContent = `Tocando agora: ${faixa.dataset.title}`;
+            playlistStatus.textContent = `Tocando agora: ${faixa.dataset.title}.`;
         } catch {
             playlistStatus.textContent = `Não foi possível tocar ${faixa.dataset.title}. Confira se o arquivo está disponível.`;
         }
@@ -163,6 +178,10 @@ const tiposCoracoes = [
 
 function criarCoracao() {
 
+    const inicioVisivel = !document.querySelector(".inicio").hidden;
+    const cartaVisivel = !document.getElementById("carta-animada").hidden;
+    if (!inicioVisivel && !cartaVisivel) return;
+
     const coracao = document.createElement("span");
 
     coracao.classList.add("coracao-flutuante");
@@ -196,6 +215,10 @@ function criarCoracao() {
 
 }
 
+function limparCoracoes() {
+    if (areaCoracoes) areaCoracoes.replaceChildren();
+}
+
 const tulipaBotao = document.getElementById("tulipa-botao");
 const petalas = [...document.querySelectorAll(".tulipa-petala")];
 const motivos = [
@@ -226,7 +249,7 @@ tulipaBotao.addEventListener("click", () => {
     document.getElementById("jardim-instrucao").textContent = "Toque nas pétalas para descobrir os motivos. Toque no coração central para fechar.";
     document.getElementById("motivo-titulo").textContent = "Meu amor por você floresce todos os dias.";
     document.getElementById("motivo-texto").textContent = "Oito pétalas, oito motivos e um amor que continua crescendo.";
-    document.getElementById("jardim-progresso").textContent = `${motivosDescobertos.size} de ${motivos.length} motivos descobertos`;
+    document.getElementById("jardim-progresso").textContent = `${motivosDescobertos.size} de ${motivos.length} motivos descobertos.`;
 });
 
 petalas.forEach((petala, indice) => {
@@ -239,7 +262,7 @@ petalas.forEach((petala, indice) => {
         document.getElementById("motivo-texto").textContent = motivos[indice][1];
         document.getElementById("jardim-progresso").textContent = motivosDescobertos.size === motivos.length
             ? "Você descobriu todos! E eu ainda tenho uma vida inteira de motivos para te amar. ♥"
-            : `${motivosDescobertos.size} de ${motivos.length} motivos descobertos`;
+            : `${motivosDescobertos.size} de ${motivos.length} motivos descobertos.`;
     });
 });
 
