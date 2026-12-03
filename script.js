@@ -266,7 +266,7 @@ petalas.forEach((petala, indice) => {
     });
 });
 
-// Cria um coração a cada 600 milissegundos
+// Cria um coração a cada 500 milissegundos
 if (
     areaCoracoes &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches

@@ -22,9 +22,7 @@ body::before {
     background: #f5c5da url("fotos/fundo-galeria-hd.png") center / cover no-repeat;
 }
 
-/* =========================
-   BOTÃO DA MÚSICA
-========================= */
+
 
 .musica-btn {
     position: fixed;
@@ -217,7 +215,6 @@ h2 {
     margin-bottom: 30px;
 }
 
-/* Parágrafo com o mesmo destaque visual de um h2. */
 .inicio .texto-intro {
     font-size: 1.5em;
     font-weight: bold;
